@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dra. Lidiana Holanda | Médica-veterinária em Recife</title>
+<meta name="claude:search" content="Site de uma médica-veterinária em Recife, com vacinas, consultas, exames laboratoriais, terapia com células-tronco, apresentação da doutora, pesquisa, dúvidas e contato. Página clara, em tons de branco, roxo e dourado, com uma patinha rosa.">
+<meta name="description" content="Dra. Lidiana Holanda, médica-veterinária, doutora em Ciência Veterinária. Vacinação, patologia clínica, hematologia e terapia com células-tronco em Recife e região.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#4a1f72;--claro:#f1ebf7;--ouro:#c29a3d;--ink:#241a31;--mut:#615672;--ln:#e6deef;--rosa:#e9a9ba;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-top,0px))}
+body{font:17px/1.65 "Nunito Sans",system-ui,sans-serif;background:#fff;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:9}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--verde)}
+h1{font-size:clamp(2.1rem,6vw,3.4rem)}h2{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:14px}h3{font-size:1.15rem;margin-bottom:6px}
+a{color:var(--verde)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-bottom:2px solid var(--ouro);padding:10px 20px}
+header b{font:600 1.15rem Fraunces,serif;color:var(--verde)}
+.pata{width:14px;height:14px;fill:var(--rosa);margin-left:6px;vertical-align:-1px}
+nav{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;margin-top:6px}
+nav a{text-decoration:none;font-size:.9rem;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--claro)}
+.w{padding:52px max(20px,calc(50% - 480px))}
+.suave{background:var(--claro);border-radius:36px}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center}
+.foto{position:relative;width:200px;height:240px;border-radius:120px 120px 24px 24px;background:var(--claro);border:3px solid var(--ouro);display:grid;place-items:center;font-size:.8rem;color:var(--mut);overflow:hidden;margin-bottom:24px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lead{color:var(--mut);max-width:46ch;margin:14px 0}
+.exp{font-weight:700;color:var(--verde);border-block:1px solid var(--ouro);padding:4px 18px;margin-bottom:22px}
+.btn{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:99px;border:2px solid var(--verde);margin:4px}
+.btn.o{background:#fff;color:var(--verde)}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:20px}
+.serv{grid-template-columns:repeat(2,1fr)}
+.c{background:#fff;border:1px solid var(--ln);border-radius:22px;padding:18px}
+.serv .c{text-align:center;border-top:4px solid var(--ouro)}
+.serv .c:last-child:nth-child(odd){grid-column:1/-1}
+.c p,.sub{color:var(--mut);font-size:.95rem}
+.passos{list-style:none;counter-reset:p;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:12px 0 18px}
+.passos li{counter-increment:p;background:#fff;border-radius:20px;padding:16px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;margin-bottom:8px}
+details{border:1px solid var(--ln);border-radius:18px;padding:14px 18px;margin-top:10px}summary{font-weight:700;cursor:pointer}
+.fim{text-align:center;background:var(--verde);color:#fff;border-radius:36px 36px 0 0}.fim h2{color:#fff}.fim .btn{background:#fff}.fim .btn.o{color:var(--verde)}
+footer{text-align:center;padding:24px 20px 90px;font-size:.85rem;color:var(--mut)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;margin:0;background:#25d366;border-color:#25d366;color:#06331a}
+#servicos,#celulas,#vacinas,#pesquisa,#duvidas,#contato{border-radius:0}
+#servicos h2,#celulas h2,#vacinas h2,#pesquisa h2,#duvidas h2,#contato h2{font-size:clamp(1.9rem,6vw,2.7rem);margin-bottom:22px}
+em{color:var(--ouro);font-weight:400}h3 em,p em{color:inherit}
+.escuro{background:#3c175f;color:#fff}.escuro h2,.escuro h3{color:#fff}.escuro em{color:#dcb45c}
+.lista{counter-reset:n}
+.lista .c{counter-increment:n;display:grid;grid-template-columns:48px 1fr;column-gap:20px;background:none;border:0;border-bottom:1px solid #ffffff22;border-radius:0;padding:22px 0}
+.lista .c::before{content:"0" counter(n);font:600 2.2rem/1 Fraunces,serif;color:#ffffff40;grid-row:span 2}
+.lista .c p{color:#ddd0ea}
+.ordem{padding-left:20px}.ordem li{margin:8px 0}
+.faixa{background:#f8f6fb}
+#vacinas .c,#pesquisa .c{border-radius:0;border-top:2px solid var(--ouro)}
+#duvidas details{border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:16px 0;margin:0}
+#contato .btn{background:#fff;color:#3c175f;border-color:#fff;border-radius:0;text-transform:uppercase;font-size:.8rem;letter-spacing:.1em;margin:0}
+footer{background:#25103d;color:#cbbddb;padding-top:36px}
+.dest{background:#4a1f72;color:#fff;border-radius:28px;border:2px solid var(--ouro);padding:30px 24px;text-align:center}.dest h2{color:#fff}.dest .obs{margin:14px 0 18px;color:#ddd0ea}.dest .btn{background:#fff;color:#4a1f72;border-color:#fff}
+@media(min-width:800px){header{display:flex;justify-content:space-between;align-items:center}nav{margin:0}.serv{grid-template-columns:repeat(5,1fr)}.serv .c:last-child:nth-child(odd){grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Dra. Lidiana Holanda<svg class="pata" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.5" rx="2.2" ry="3"/><ellipse cx="15" cy="5.5" rx="2.2" ry="3"/><ellipse cx="20" cy="10" rx="2.2" ry="2.8"/><path d="M12 11c3.500 0 6.500 4.500 6.500 7.500 0 3-3 2.500-6.500 2s-6.500 1-6.500-2S8.500 11 12 11Z"/></svg></b>
+<nav><a href="#citologia">Citologia</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#celulas">Células-tronco</a><a href="#vacinas">Vacinas</a><a href="#pesquisa">Pesquisa</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></header>
+<main>
+<section class="w hero">
+<div class="foto">Foto da Dra. Lidiana<img src="imagens/lidiana.jpg" alt="Dra. Lidiana Holanda" onerror="this.remove()"></div>
+<p class="sub">Patologista e Hematologista Veterinária em Recife</p>
+<h1>Ciência e cuidado, da vacina à célula-tronco.</h1>
+<p class="lead">Atenção individual para cães e gatos, com a base de quem pesquisa e ensina.</p>
+<p class="exp">15 anos de experiência</p>
+<div><a class="btn zap" href="#contato">Agendar consulta</a><a class="btn o" href="#sobre">Sobre a doutora</a></div>
+</section>
+<section class="w" id="citologia"><div class="dest"><h2>Citologia Aspirativa</h2><p>A punção aspirativa por agulha fina (PAAF) colhe células de nódulos e aumentos de volume para análise ao microscópio. É um exame pouco invasivo que ajuda a orientar os próximos passos.</p><p class="obs">Percebeu um caroço no seu pet? Ele merece avaliação. O resultado é interpretado junto com o exame clínico, e alguns casos pedem biópsia.</p><a class="btn zap" href="#contato">Agendar citologia</a></div></section>
+<section class="w suave" id="sobre"><h2>Veterinária com método</h2><p>Lidiana Carvalho de Holanda tem trajetória ligada à Universidade Federal Rural de Pernambuco (UFRPE), com experiência em patologia clínica, hematologia, docência e pesquisa.</p><div class="g"><div class="c"><h3>Doutorado</h3><p>UFRPE, sobre linfomas em cães em Pernambuco.</p></div><div class="c"><h3>Mestrado em Ciência Veterinária</h3><p>UFRPE, sobre hemoparasitoses em cães.</p></div><div class="c"><h3>Ensino</h3><p>Aulas e cursos em patologia clínica e hematologia veterinária.</p></div></div></section>
+<section class="w escuro" id="servicos"><h2>Como ela <em>pode ajudar</em></h2><div class="lista"><div class="c"><h3>Citologia aspirativa</h3><p>Análise de células de nódulos e aumentos de volume, com laudo.</p></div><div class="c"><h3>Consultas</h3><p>Avaliação clínica, histórico do animal e orientação clara sobre os próximos passos.</p></div><div class="c"><h3>Vacinação</h3><p>Aplicação de vacinas e acompanhamento do calendário de cães e gatos.</p></div><div class="c"><h3>Patologia clínica</h3><p>Exames de sangue e interpretação dos resultados junto ao quadro do paciente.</p></div><div class="c"><h3>Hematologia</h3><p>Investigação de anemias, alterações no hemograma, hemoparasitoses e mielograma.</p></div><div class="c"><h3>Terapia com células-tronco</h3><p>Avaliação de cada caso para saber se a terapia pode ser indicada.</p></div></div></section>
+<section class="w" id="celulas"><h2>Terapia com <em>células-tronco</em></h2><p>É uma terapia estudada como complemento ao tratamento de algumas doenças. No Brasil, a indicação e o uso em animais são atividades privativas do médico-veterinário (Resolução CFMV nº 1.363/2020).</p>
+<h3 style="margin-top:20px">Como funciona o atendimento</h3><ol class="ordem"><li>Consulta e análise dos exames já feitos.</li><li>Exames complementares, quando necessários.</li><li>Conversa sobre indicação, limites, riscos, alternativas e custos.</li><li>Se indicada, aplicação e acompanhamento da evolução.</li></ol>
+<p class="sub">Os resultados variam de um paciente para outro, e a terapia não substitui o tratamento convencional.</p></section>
+<section class="w faixa" id="vacinas"><h2>Vacinas <em>em dia</em></h2><p>O calendário é definido na consulta, conforme idade, saúde e rotina do animal.</p><div class="g"><div class="c"><h3>Cães</h3><p>Vacina múltipla (V8 ou V10) e antirrábica. Outras, como a da gripe canina, conforme o risco.</p></div><div class="c"><h3>Gatos</h3><p>Vacina múltipla felina (V3, V4 ou V5) e antirrábica.</p></div><div class="c"><h3>O que levar</h3><p>Carteira de vacinação e informações sobre vermífugo, alergias e doenças recentes.</p></div></div></section>
+<section class="w" id="pesquisa"><h2>Pesquisa <em>que fundamenta</em></h2><div class="g">
+<div class="c"><h3>Hemoparasitoses em cães</h3><p>Sorologia, hematologia e mielograma em 44 cães. <em>Ciência Animal Brasileira</em>.</p><a href="https://www.scielo.br/j/cab/a/5STCxcjNGyqmNzRBzTTm7yK/abstract/?lang=pt" target="_blank" rel="noopener">Ler o artigo</a></div>
+<div class="c"><h3>Linfoma canino no Grande Recife</h3><p>Fatores epidemiológicos em 178 cães. <em>Research, Society and Development</em>.</p><a href="https://rsdjournal.org/rsd/article/view/26495" target="_blank" rel="noopener">Ler o artigo</a></div></div></section>
+<section class="w" id="duvidas"><h2>Dúvidas <em>comuns</em></h2><details><summary>Para que serve o hemograma?</summary><p>Ele avalia as células do sangue e ajuda a investigar anemia, inflamações, infecções e alterações de plaquetas. O resultado deve ser lido junto com o exame clínico.</p></details><details><summary>O que são hemoparasitas?</summary><p>São parasitas que vivem no sangue, muitos transmitidos por carrapatos. Podem causar febre, fraqueza, falta de apetite e sangramentos.</p></details><details><summary>Quando procurar avaliação para linfoma?</summary><p>Caroços, principalmente no pescoço ou atrás dos joelhos, emagrecimento e cansaço merecem consulta. Só os exames confirmam o diagnóstico.</p></details><details><summary>Todo animal pode fazer terapia com células-tronco?</summary><p>Não. A indicação depende da doença, do estado do paciente e da avaliação veterinária.</p></details></section>
+<section class="w escuro" id="contato"><h2>Agende sua <em>consulta</em></h2><p>Atendimento em Recife e Região Metropolitana, com horário marcado.</p><p style="margin-top:14px"><a class="btn zap" href="#contato">Chamar no WhatsApp</a></p><p id="aviso" role="status"></p></section>
+</main>
+<a class="btn fab zap" href="#contato">WhatsApp</a>
+<footer>Dra. Lidiana Holanda, médica-veterinária<svg class="pata" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9" cy="5.5" rx="2.2" ry="3"/><ellipse cx="15" cy="5.5" rx="2.2" ry="3"/><ellipse cx="20" cy="10" rx="2.2" ry="2.8"/><path d="M12 11c3.500 0 6.500 4.500 6.500 7.500 0 3-3 2.500-6.500 2s-6.500 1-6.500-2S8.500 11 12 11Z"/></svg><br>CRMV-PE 4142<br>As informações deste site são educativas e não substituem a consulta.</footer>
+<script>
+// Coloque o WhatsApp dela aqui, só números, ex.: 5581900000000
+const WA='';
+document.querySelectorAll('.zap').forEach(a=>{
+  if(WA){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá, Dra. Lidiana! Vim pelo site e gostaria de agendar.');a.target='_blank';a.rel='noopener'}
+  else a.addEventListener('click',()=>{document.getElementById('aviso').textContent='O número do WhatsApp ainda será incluído.'});
+});
+</script>
+</body>
+</html>
