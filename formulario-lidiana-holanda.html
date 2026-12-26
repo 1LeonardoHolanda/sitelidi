@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Informações para o seu site | Dra. Lidiana Holanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4effa;--card:#fff;--tx:#3c175f;--mid:#6b5f7c;--bd:#ddd0ea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#160d22;--card:#211533;--tx:#efe8f8;--mid:#b7a9ca;--bd:#413058;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 "Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:0 14px 40px}
+main{max-width:640px;margin:auto}
+header{text-align:center;padding:36px 0 22px}
+h1,summary{font-family:Fraunces,Georgia,serif;font-weight:400}
+h1{font-size:2rem;line-height:1.2;margin-bottom:10px}
+p,.d{color:var(--mid);font-size:.88rem}
+details{background:var(--card);border:1px solid var(--bd);margin-bottom:10px;padding:0 18px}
+summary{font-size:1.3rem;padding:16px 0;cursor:pointer}
+details>div{padding-bottom:20px}
+label{display:block;margin-top:16px;font-weight:600;font-size:.88rem}
+input,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--bd);border-radius:3px;background:var(--card);color:var(--tx);font:inherit}
+input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;accent-color:var(--tx);vertical-align:-3px}
+.sv{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;margin-top:6px}.sv label{margin:0;font-weight:400}.sv input[type=text]{margin:0;padding:8px}
+.up{border:1px dashed var(--mid);text-align:center;padding:14px;margin-top:6px;cursor:pointer;font-weight:500}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.th img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.th input{padding:7px;font-size:16px}
+button{font:600 .95rem "Nunito Sans",sans-serif;padding:14px;border-radius:3px;border:1px solid var(--tx);background:var(--tx);color:var(--card);cursor:pointer;width:100%;margin-top:12px}
+button.s{background:none;color:var(--tx)}
+.th button{padding:5px;margin-top:4px;font-size:.75rem}
+h3{font-size:.95rem;margin-top:24px;border-top:1px solid var(--bd);padding-top:14px}
+#st{text-align:center;margin-top:12px;min-height:1.5em}
+</style></head><body><main>
+<header><h1>Vamos montar o seu site</h1><p>Preencha o que puder. O rascunho fica salvo neste aparelho, então dá para parar e continuar depois. O que ficar em branco a gente combina com você.</p></header>
+<form id="f"></form>
+<label><input type="checkbox" id="ok">Autorizo o uso destes textos e fotos no site, e tenho autorização dos tutores e das pessoas que aparecem nelas.</label>
+<button id="gerar">Gerar arquivo para enviar</button>
+<p id="st" role="status"></p>
+<a id="wa" hidden target="_blank" rel="noopener"><button class="s">Abrir o WhatsApp e anexar o arquivo</button></a>
+</main>
+<script>
+const WHATS='5581999046539'; // número que recebe o material
+const $=s=>document.querySelector(s),f=$('#f');
+let V={},F={},N=4;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=(k,l,d='')=>{V[k]??=d;return`<label>${l}<input type="text" name="${k}" value="${esc(V[k])}"></label>`};
+const A=(k,l,d='')=>{V[k]??=d;return`<label>${l}<textarea rows="3" name="${k}">${esc(V[k])}</textarea></label>`};
+const U=(k,l,m)=>`<label>${l}</label><label class="up">${m?'Escolher fotos':'Escolher foto'}<input type="file" hidden accept="image/*" data-k="${k}" ${m?'multiple':''}></label><div class="th" id="t-${k}"></div>`;
+const S=(t,h)=>`<details><summary>${t}</summary><div>${h}</div></details>`;
+const serv='Citologia aspirativa (PAAF),Hemograma e hematologia,Mielograma,Patologia clínica,Terapia com células-tronco,Vacinação,Consultas'.split(',');
+function montar(){
+const open=[...f.querySelectorAll('details')].map(d=>d.open);
+V.s0??=true;
+let faq='';
+[['Para que serve a citologia aspirativa?','Ajuda a investigar nódulos e aumentos de volume, analisando ao microscópio as células colhidas com uma agulha fina.'],['Precisa de sedação ou jejum?',''],['Em quanto tempo sai o laudo?',''],['Quais são as formas de pagamento?',''],['Atende em domicílio?','']].forEach(([q,a],i)=>faq+=A('faq'+i,q,a));
+f.innerHTML=
+S('Contato e atendimento',T('nome','Nome como quer aparecer no site','Dra. Lidiana Holanda')+T('titulo','Título profissional (confira)','Patologista e Hematologista Veterinária')+T('crmv','CRMV (confira)','CRMV-PE 4142')+T('whats','WhatsApp de agendamento, com DDD')+T('insta','Instagram')+T('email','E-mail')+A('locais','Onde atende? (clínicas, laboratório, domicílio)')+A('end','Endereço e cidades atendidas')+A('horario','Dias e horários')+T('dominio','Já tem domínio (endereço na internet)? Qual?'))+
+S('Marca e cores',U('logo','Logo (arquivo original, o do gato, cão e microscópio)')+T('cor','Cor preferida: roxo ou vinho?','Roxo')+T('frase','Frase principal','Diagnóstico preciso para um melhor cuidado')+U('capa','Sua foto, na vertical'))+
+S('Citologia aspirativa (destaque)',A('cit_texto','Como você explica esse exame para o tutor?')+A('cit_quando','Em quais casos ele é indicado?')+A('cit_como','Como é feito o atendimento e a coleta?')+T('cit_prazo','Prazo do laudo')+T('cit_preco','Preço (opcional)')+A('cit_vet','Recebe material enviado por outros veterinários? Como funciona?')+U('laminas','Fotos de lâminas ou do microscópio (sem nomes de pacientes e tutores)',1))+
+S('Sobre você',T('exp','Tempo de experiência','15 anos')+A('historia','Conte sua trajetória com suas palavras')+A('formacao','Formação e cursos principais')+A('titulos','Tem título de especialista registrado no CRMV? Qual?')+A('pesquisas','Artigos e pesquisas que quer mostrar'))+
+S('Serviços','<p>Marque o que você realmente faz. O preço é opcional.</p>'+serv.map((n,i)=>`<div class="sv"><label><input type="checkbox" name="s${i}" ${V['s'+i]?'checked':''}>${n}</label><input type="text" name="p${i}" aria-label="Preço de ${n}" placeholder="R$" value="${esc(V['p'+i])}"></div>`).join('')+A('outros','Outros serviços'))+
+S('Células-tronco e vacinas',A('celulas','Em quais casos você trabalha com células-tronco?')+A('vacinas','Quais vacinas aplica em cães e gatos?'))+
+S('Fotos',U('atendimento','Você atendendo ou no laboratório',1)+U('pacientes','Animais (com autorização do tutor)',1))+
+S('Perguntas frequentes','<p>Responda ou corrija.</p>'+faq+A('faqx','Outra pergunta que os tutores sempre fazem'))+
+A('extra','Digite aqui algo mais que você deseja e acha pertinente');
+f.querySelectorAll('details').forEach((d,i)=>d.open=open.length?open[i]:!i);
+Object.keys(F).forEach(thumbs);
+}
+function thumbs(k){const el=$('#t-'+k);if(!el)return;el.innerHTML='';(F[k]||[]).forEach((p,i)=>{const d=document.createElement('div');d.innerHTML=`<img src="${URL.createObjectURL(p.b)}" alt=""><input placeholder="Legenda" aria-label="Legenda" value="${esc(p.c)}"><button type="button" class="s">Remover</button>`;d.querySelector('input').oninput=e=>{p.c=e.target.value;salvar()};d.querySelector('button').onclick=()=>{F[k].splice(i,1);thumbs(k);salvar()};el.append(d)})}
+let db,tm;
+const salvar=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{db.transaction('r','readwrite').objectStore('r').put({V,F,N},1)}catch(e){$('#st').textContent='Não consegui salvar o rascunho. Gere o arquivo antes de fechar.'}},500)};
+async function reduzir(file,k){if(k==='logo')return{b:file,n:file.name,c:''};try{const i=await createImageBitmap(file),r=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const b=await new Promise(o=>c.toBlob(o,'image/jpeg',.86));return{b,n:'foto.jpg',c:''}}catch(e){return{b:file,n:file.name,c:''}}}
+f.addEventListener('input',e=>{const t=e.target;if(t.name){V[t.name]=t.type==='checkbox'?t.checked:t.value;salvar()}});
+f.addEventListener('change',async e=>{const t=e.target,k=t.dataset.k;if(!k)return;const n=await Promise.all([...t.files].map(x=>reduzir(x,k)));F[k]=t.multiple?[...(F[k]||[]),...n]:n.slice(0,1);t.value='';thumbs(k);salvar()});
+f.addEventListener('click',e=>{if(e.target.id==='mais'){N++;montar();salvar()}});
+f.onsubmit=e=>e.preventDefault();
+const CRC=[...Array(256)].map((_,n)=>{for(let i=0;i<8;i++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+async function zip(files){const out=[],dir=[];let off=0,size=0;const enc=new TextEncoder();
+for(const[name,blob]of files){const d=new Uint8Array(await blob.arrayBuffer()),nm=enc.encode(name);let c=-1;for(const x of d)c=CRC[(c^x)&255]^(c>>>8);c=(c^-1)>>>0;
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,33,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+const z=new DataView(new ArrayBuffer(46));z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);new Uint8Array(z.buffer).set(new Uint8Array(h.buffer,4,26),6);z.setUint32(42,off,true);
+out.push(h,nm,d);dir.push(z,nm);off+=30+nm.length+d.length;size+=46+nm.length}
+const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
+return new Blob([...out,...dir,end],{type:'application/zip'})}
+$('#gerar').onclick=async()=>{const st=$('#st');if(!$('#ok').checked){st.textContent='Marque a autorização acima para continuar.';return}
+st.textContent='Preparando…';
+let txt='';f.querySelectorAll('details').forEach(d=>{txt+='\n== '+d.querySelector('summary').textContent+' ==\n';d.querySelectorAll('[name]').forEach(i=>{if(i.type==='checkbox'){if(i.checked)txt+=`${i.parentElement.textContent}: ${V[i.name.replace('s','p')]||'sem preço'}\n`}else if(!/^p\d/.test(i.name)&&i.value.trim()){const h=i.name.match(/^(eq|dep)(\d+)/);txt+=`${h?(h[1]==='eq'?'Profissional ':'Depoimento ')+h[2]+', ':''}${i.parentElement.firstChild.textContent}: ${i.value}\n`}})});
+if((V.extra||'').trim())txt+='\n== Algo mais ==\n'+V.extra+'\n';
+const files=[];Object.entries(F).forEach(([k,l])=>l.forEach((p,i)=>{const n=`fotos/${k}-${i+1}.${p.n.split('.').pop()}`;files.push([n,p.b]);if(p.c)txt+=`${n}: ${p.c}\n`}));
+files.unshift(['respostas.txt',new Blob([txt])],['dados.json',new Blob([JSON.stringify(V,null,1)])]);
+const a=document.createElement('a');a.href=URL.createObjectURL(await zip(files));a.download='site-lidiana-holanda.zip';a.click();
+st.textContent=`Arquivo baixado com ${files.length-2} foto(s). Agora envie pelo WhatsApp como documento.`;
+$('#wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Segue o material do site Dra. Lidiana Holanda.')}`;$('#wa').hidden=false};
+montar();
+const q=indexedDB.open('form-lidiana',1);q.onupgradeneeded=()=>q.result.createObjectStore('r');
+q.onsuccess=()=>{db=q.result;const g=db.transaction('r').objectStore('r').get(1);g.onsuccess=()=>{if(g.result){({V,F,N}=g.result);montar()}}};
+</script></body></html>
